@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Rencana Finansial Pendidikan</title>
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --surface-color: #ffffff;
+            --primary-color: #0d6efd;
+            --text-color: #212529;
+            --border-color: #dee2e6;
+            --highlight-bg: #e9ecef;
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            background-color: var(--surface-color);
+            padding: 25px 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            width: 100%;
+            max-width: 500px;
+            border: 1px solid var(--border-color);
+            box-sizing: border-box;
+        }
+        h2 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-top: 0;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 15px;
+            font-size: 1.4em;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 0.9em;
+            color: #495057;
+            font-weight: 600;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--surface-color);
+            border: 1px solid #ced4da;
+            color: var(--text-color);
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+        input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.25);
+        }
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        button {
+            flex: 1;
+            padding: 14px;
+            background-color: var(--primary-color);
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 1em;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        button.btn-secondary {
+            background-color: #6c757d;
+        }
+        button:active {
+            transform: scale(0.98);
+        }
+        .result-box {
+            margin-top: 25px;
+            background-color: var(--highlight-bg);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 5px solid var(--primary-color);
+        }
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 1em;
+            flex-wrap: wrap;
+        }
+        .sub-text {
+            font-size: 0.9em;
+            color: #495057;
+            border-bottom: 1px dashed #adb5bd;
+            padding-bottom: 10px;
+        }
+        .total-bold {
+            font-weight: bold;
+            color: var(--primary-color);
+            border-top: 2px solid var(--border-color);
+            padding-top: 12px;
+            margin-top: 12px;
+            font-size: 1.15em;
+        }
+        /* Styling untuk Timeline Kalender */
+        .timeline {
+            margin-top: 25px;
+            padding-left: 15px;
+            border-left: 3px solid var(--primary-color);
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 20px;
+            padding-left: 15px;
+        }
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -23px;
+            top: 0;
+            width: 12px;
+            height: 12px;
+            background-color: var(--surface-color);
+            border: 3px solid var(--primary-color);
+            border-radius: 50%;
+        }
+        .timeline-date {
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+            display: block;
+        }
+        .timeline-desc {
+            font-size: 0.95em;
+            line-height: 1.4;
+        }
+        .rincian-list {
+            margin: 5px 0 0 0;
+            padding-left: 20px;
+            font-size: 0.9em;
+            color: #495057;
+        }
+        
+        /* Mode Cetak (Sembunyikan form dan tombol, hanya tampilkan hasil) */
+        @media print {
+            body { background-color: white; }
+            .container { box-shadow: none; border: none; max-width: 100%; padding: 0; }
+            .form-group, .btn-group { display: none; }
+            .result-box, .timeline { page-break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Rencana Anggaran Kuliah (6 Bulan)</h2>
+    
+    <div class="form-group">
+        <label>Uang Kuliah Tunggal / UKT (Per Semester)</label>
+        <input type="number" id="ukt" value="3500000" inputmode="numeric">
+    </div>
+    <div class="form-group">
+        <label>Biaya Kos (Per Bulan)</label>
+        <input type="number" id="kos" value="900000" inputmode="numeric">
+    </div>
+    <div class="form-group">
+        <label>Biaya Makan (Per Bulan)</label>
+        <input type="number" id="makan" value="900000" inputmode="numeric">
+    </div>
+    <div class="form-group">
+        <label>Penunjang Kuliah / IT (Per Bulan)</label>
+        <input type="number" id="it" value="150000" inputmode="numeric">
+    </div>
+    <div class="form-group">
+        <label>Dana Darurat (Per Bulan)</label>
+        <input type="number" id="darurat" value="100000" inputmode="numeric">
+    </div>
+
+    <div class="btn-group">
+        <button onclick="hitungAnggaran()">Kalkulasi Target</button>
+        <button class="btn-secondary" onclick="window.print()" id="btnCetak" style="display: none;">Cetak PDF</button>
+    </div>
+
+    <div id="areaHasil" style="display: none;">
+        <div class="result-box">
+            <div class="result-item sub-text">
+                <span>Tabungan Persiapan UKT / Bulan:</span>
+                <strong id="hasilTabunganUkt">Rp 0</strong>
+            </div>
+            <div class="result-item">
+                <span>Total Biaya Hidup Bulanan:</span>
+                <strong id="hasilBulanan">Rp 0</strong>
+            </div>
+            <div class="result-item total-bold">
+                <span>Total Estimasi Pengeluaran 1 Semester:</span>
+                <span id="hasilSemester">Rp 0</span>
+            </div>
+        </div>
+
+        <h3 style="margin-top: 30px; font-size: 1.1em; border-bottom: 1px solid #ccc; padding-bottom: 5px;">🗓️ Jadwal Kewajiban & Arus Kas</h3>
+        <div class="timeline">
+            <div class="timeline-item">
+                <span class="timeline-date">Paling Lambat 24 Juni 2026</span>
+                <div class="timeline-desc">
+                    Pembayaran UKT Semester 1: <strong id="tl-ukt1">Rp 0</strong>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <span class="timeline-date">Tanggal 1 Setiap Bulan (Juli - Desember)</span>
+                <div class="timeline-desc">
+                    Penyaluran Biaya Hidup Bulanan: <strong id="tl-bulanan">Rp 0</strong>
+                    <ul class="rincian-list">
+                        <li>Kos: <span id="rl-kos"></span></li>
+                        <li>Makan: <span id="rl-makan"></span></li>
+                        <li>Penunjang IT: <span id="rl-it"></span></li>
+                        <li>Darurat: <span id="rl-darurat"></span></li>
+                        <li><em>+ Tabungan UKT Sem 2: <span id="rl-tabungan"></span></em></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <span class="timeline-date">Awal Januari 2027 (Estimasi)</span>
+                <div class="timeline-desc">
+                    Pembayaran UKT Semester 2: <strong id="tl-ukt2">Rp 0</strong><br>
+                    <em style="color: #198754;">(Dana ini akan diambil dari uang yang sudah disisihkan setiap bulan pada rincian di atas).</em>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function formatRupiah(angka) {
+        return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(angka);
+    }
+
+    function hitungAnggaran() {
+        let ukt = parseFloat(document.getElementById('ukt').value) || 0;
+        let kos = parseFloat(document.getElementById('kos').value) || 0;
+        let makan = parseFloat(document.getElementById('makan').value) || 0;
+        let it = parseFloat(document.getElementById('it').value) || 0;
+        let darurat = parseFloat(document.getElementById('darurat').value) || 0;
+
+        let uktPerBulan = ukt / 6;
+        let biayaHidupSaja = kos + makan + it + darurat;
+        let totalBulananDenganUkt = biayaHidupSaja + uktPerBulan;
+        let totalSemester = (biayaHidupSaja * 6) + ukt;
+
+        // Update Kotak Hasil Utama
+        document.getElementById('hasilTabunganUkt').innerText = formatRupiah(uktPerBulan);
+        document.getElementById('hasilBulanan').innerText = formatRupiah(totalBulananDenganUkt);
+        document.getElementById('hasilSemester').innerText = formatRupiah(totalSemester);
+
+        // Update Area Timeline
+        document.getElementById('tl-ukt1').innerText = formatRupiah(ukt);
+        document.getElementById('tl-bulanan').innerText = formatRupiah(totalBulananDenganUkt);
+        document.getElementById('tl-ukt2').innerText = formatRupiah(ukt);
+        
+        // Update Rincian List
+        document.getElementById('rl-kos').innerText = formatRupiah(kos);
+        document.getElementById('rl-makan').innerText = formatRupiah(makan);
+        document.getElementById('rl-it').innerText = formatRupiah(it);
+        document.getElementById('rl-darurat').innerText = formatRupiah(darurat);
+        document.getElementById('rl-tabungan').innerText = formatRupiah(uktPerBulan);
+
+        // Tampilkan hasil dan tombol cetak
+        document.getElementById('areaHasil').style.display = 'block';
+        document.getElementById('btnCetak').style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
